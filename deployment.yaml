@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    env: demo-pod
+spec:
+  template:
+    metadata:
+      name: example-pod
+      labels:
+        env: demo-pod
+        group: frontend-grp
+    spec:
+      containers:
+        - name: example-nginx-container
+          image: nginx
+          ports:
+            - containerPort: 80
+  replicas: 3
+  selector:
+    matchLabels:
+      env: demo-pod

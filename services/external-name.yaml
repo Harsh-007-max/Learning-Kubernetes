@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: external-name-svc
+  labels:
+    service-type: custom-external-name-svc
+    env: demo-pod
+spec:
+  type: ExternalName
+  externalName: <name of DNS i.e. our database url>

@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yt-deployment
+  labels:
+    env: demo-yt-pod
+spec:
+  template:
+    metadata:
+      name: example-pod
+      labels:
+        env: demo-yt-pod
+        group: backend-grp
+    spec:
+      containers:
+        - name: example-nginx-container
+          image: yt-image
+          ports:
+            - containerPort: 80
+  replicas: 3
+  selector:
+    matchLabels:
+      env: demo-yt-pod
